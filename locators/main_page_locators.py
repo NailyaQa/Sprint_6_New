@@ -8,9 +8,9 @@ class MainPageLocators:
 
     # Нижняя кнопка "Заказать"
     BOTTOM_ORDER_BUTTON = (By.XPATH, "(//button[text()='Заказать'])[2]")
-    
+    # яндекс логотип
     YANDEX_LOGO = (By.XPATH, "//a[contains(@class, 'Header_LogoYandex')]")
-
+    #скутер ллоготип
     SCOOTER_LOGO = (By.XPATH, "//a[contains(@class, 'Header_LogoScooter')]")
 
     @staticmethod
