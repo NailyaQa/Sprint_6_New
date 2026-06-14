@@ -23,7 +23,7 @@ class OrderPageLocators:
     DATE_FIELD = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']")
 
     # День в календаре
-    CALENDAR_DAY = (By.XPATH, "//div[contains(@class,'react-datepicker__day') and text()='26']")
+    ACTIVE_DAY = (By.XPATH, "//div[contains(@class,'react-datepicker__day') and @aria-disabled='false' and not(contains(@class,'react-datepicker__day--outside-month'))]")
 
     # Выпадающий список "Срок аренды"
     RENTAL_PERIOD_FIELD = (By.CLASS_NAME, "Dropdown-control")
