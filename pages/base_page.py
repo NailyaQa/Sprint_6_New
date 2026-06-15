@@ -56,3 +56,31 @@ class BasePage:
     )
 
         element.click()
+
+    @allure.step("Ввести текст")
+    def fill_input(self, locator, text):
+        self.wait_for_visible(locator).send_keys(text)
+
+    @allure.step("Получить текущий URL")
+    def get_current_url(self):
+        return self.driver.current_url
+    
+    @allure.step("Дождаться открытия новой вкладки")
+    def wait_for_new_tab(self, timeout=10):
+        WebDriverWait(self.driver, timeout).until(
+        lambda d: len(d.window_handles) > 1
+    )
+    @allure.step("Переключиться на последнюю вкладку")
+    def switch_to_last_tab(self):
+        self.driver.switch_to.window(
+        self.driver.window_handles[-1]
+    )
+    @allure.step("Получить текущий URL")
+    def get_current_url(self):
+        return self.driver.current_url
+    
+    @allure.step("Дождаться открытия страницы по URL")
+    def wait_for_url_contains(self, text, timeout=10):
+        WebDriverWait(self.driver, timeout).until(
+        lambda d: text in d.current_url
+    )

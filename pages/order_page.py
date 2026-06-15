@@ -17,17 +17,11 @@ class OrderPage(BasePage):
             metro,
             phone
     ):
-        self.driver.find_element(
-            *OrderPageLocators.NAME_FIELD
-        ).send_keys(name)
+        self.fill_input(OrderPageLocators.NAME_FIELD, name)
 
-        self.driver.find_element(
-            *OrderPageLocators.SURNAME_FIELD
-        ).send_keys(surname)
+        self.fill_input(OrderPageLocators.SURNAME_FIELD, surname)
 
-        self.driver.find_element(
-            *OrderPageLocators.ADDRESS_FIELD
-        ).send_keys(address)
+        self.fill_input(OrderPageLocators.ADDRESS_FIELD, address)
 
         self.click_element(
             OrderPageLocators.METRO_FIELD
@@ -35,9 +29,7 @@ class OrderPage(BasePage):
 
         self.click_element(OrderPageLocators.metro_station(metro))
 
-        self.driver.find_element(
-            *OrderPageLocators.PHONE_FIELD
-        ).send_keys(phone)
+        self.fill_input(OrderPageLocators.PHONE_FIELD, phone)
 
         self.click_element(
             OrderPageLocators.NEXT_BUTTON
@@ -65,9 +57,7 @@ class OrderPage(BasePage):
             OrderPageLocators.GREY_CHECKBOX
         )
 
-        self.driver.find_element(
-            *OrderPageLocators.COMMENT_FIELD
-        ).send_keys(comment)
+        self.fill_input(OrderPageLocators.COMMENT_FIELD,comment)
 
     @allure.step("Нажать кнопку Заказать")
     def submit_order(self):

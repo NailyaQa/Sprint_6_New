@@ -36,17 +36,14 @@ class TestNavigation:
             main_page.click_yandex_logo()
 
         with allure.step("Дождаться открытия новой вкладки"):
-            WebDriverWait(driver, 10).until(
-                lambda d: len(d.window_handles) > 1
-            )
+            main_page.wait_for_new_tab()
 
         with allure.step("Переключиться на новую вкладку"):
-            driver.switch_to.window(driver.window_handles[1])
+            main_page.switch_to_last_tab()
+            main_page.wait_for_url_contains("dzen")
 
         with allure.step("Дождаться загрузки Дзена"):
-            WebDriverWait(driver, 10).until(
-                lambda d: "dzen" in d.current_url
-            )
+           assert "dzen" in main_page.get_current_url()
 
         with allure.step("Проверить открытие Дзена"):
             assert "dzen" in driver.current_url
